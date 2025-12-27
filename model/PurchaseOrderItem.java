@@ -1,0 +1,45 @@
+package com.examly.springapp.model;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+
+@Entity
+public class PurchaseOrderItem {
+  @Id
+  @GeneratedValue(strategy=GenerationType.IDENTITY)
+  private Long purchaseOrderItemId;
+  private Integer quantity;
+  
+  @ManyToOne
+  private PurchaseOrder purchaseOrder;
+  @ManyToOne
+  private Product product;
+
+  public Long getPurchaseOrderItemId(){
+    return purchaseOrderItemId;
+  }
+  public void setPurchaseOrderItemId(Long purchaseOrderItemId){
+    this.purchaseOrderItemId=purchaseOrderItemId;
+  }
+  public Integer getQuantity(){
+    return quantity;
+  }
+  public void setQuantity(Integer quantity){
+     this.quantity=quantity;
+  }
+  public Product getProduct(){
+    return product;
+  }
+  public void setProduct(Product product){
+    this.product=product;
+  }
+  public PurchaseOrder getPurchaseOrder(){
+     return purchaseOrder;
+  }
+  public void setPurchaseOrder(PurchaseOrder purchaseOrder){
+    this.purchaseOrder=purchaseOrder;
+  }
+}
